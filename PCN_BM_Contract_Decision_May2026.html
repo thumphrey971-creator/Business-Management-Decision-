@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCN Business Management Contract — Decision Form — May 2026</title>
+<style>
+  :root {
+    --navy: #491C81;
+    --navy-light: #5D2BA0;
+    --ink: #1a1a1a;
+    --muted: #555;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --rule: #d8dde4;
+    --warn-bg: #fff7e6;
+    --warn-border: #f0b400;
+    --info-bg: #f0e8f8;
+    --info-border: #491C81;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    padding: 40px 36px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .hero .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #cfd8e3;
+    margin-bottom: 12px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 30px; font-weight: 700; line-height: 1.2; }
+  .hero .sub { font-size: 16px; opacity: 0.92; margin: 0; }
+
+  .stepper {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 8px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .step-btn {
+    flex: 1 1 auto;
+    min-width: 110px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+    line-height: 1.3;
+  }
+  .step-btn:hover { background: #eef1f5; color: var(--navy); }
+  .step-btn.active { background: var(--navy); color: #fff; }
+  .step-btn.done { color: var(--navy); }
+  .step-btn .step-num {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    opacity: 0.75;
+    margin-bottom: 2px;
+    font-weight: 700;
+  }
+  .step-btn .check {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: -2px;
+  }
+  .step-btn.done .check::before {
+    content: "✓";
+    color: #2a9d4a;
+    font-weight: 700;
+  }
+
+  .step { display: none; }
+  .step.active { display: block; }
+
+  .governance-notice {
+    background: var(--info-bg);
+    border-left: 5px solid var(--info-border);
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 28px;
+  }
+  .governance-notice h2 { margin: 0 0 10px; font-size: 18px; color: var(--navy); }
+  .governance-notice p { margin: 0 0 10px; font-size: 15px; }
+  .governance-notice p:last-child { margin-bottom: 0; }
+
+  .intro {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+  }
+  .intro h2 { margin: 0 0 12px; font-size: 20px; color: var(--navy); }
+  .intro p { margin: 0 0 12px; }
+  .intro p:last-child { margin-bottom: 0; }
+
+  .notice {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: 14.5px;
+  }
+  .notice strong { color: var(--navy); }
+
+  .practice-block {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+  .practice-block h3 { margin: 0 0 16px; font-size: 17px; color: var(--navy); }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fields .field-full { grid-column: 1 / -1; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  input[type="text"], input[type="date"] {
+    width: 100%; padding: 9px 11px;
+    border: 1px solid var(--rule); border-radius: 6px;
+    font-size: 15px; font-family: inherit; background: #fff;
+  }
+  input[type="text"]:focus, input[type="date"]:focus, textarea:focus {
+    outline: 2px solid var(--navy); outline-offset: -1px; border-color: var(--navy);
+  }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .section-header { background: var(--navy); color: #fff; padding: 18px 28px; }
+  .section-header h2 { margin: 0; font-size: 20px; font-weight: 700; }
+  .section-body { padding: 24px 28px 28px; }
+
+  .section-body h3 { color: var(--navy); font-size: 16px; margin: 20px 0 10px; }
+  .section-body h3:first-child { margin-top: 0; }
+  .section-body p { margin: 0 0 12px; font-size: 15px; }
+  .section-body ul { margin: 0 0 12px 20px; padding: 0; }
+  .section-body ul li { margin-bottom: 6px; font-size: 15px; }
+
+  .options-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+  }
+  .options-table th, .options-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  .options-table thead th {
+    background: #eef1f5;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .options-table .row-label {
+    width: 14%; font-weight: 700;
+    color: var(--navy); background: #f5f7fa;
+  }
+  .options-table .col-a, .options-table .col-b { width: 43%; }
+
+  .options-table thead .opt-name {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0.2px;
+    color: var(--navy);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .options-table thead .opt-meta {
+    font-size: 11.5px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0.2px;
+    color: var(--ink);
+    display: block;
+    line-height: 1.35;
+  }
+
+  .options-table td ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .options-table td ul li {
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+  .options-table td ul li:last-child { margin-bottom: 0; }
+  .options-table td ul li::marker { color: var(--navy); }
+
+  /* Funding callout used in the cost row */
+  .funding-callout {
+    background: #f0e8f8;
+    border-left: 4px solid var(--navy);
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .funding-callout .fc-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .funding-callout .fc-value {
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .vote {
+    background: #f5f7fa;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin-top: 20px;
+  }
+  .vote h4 { margin: 0 0 14px; font-size: 16px; color: var(--navy); }
+  .vote-option {
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 14px; padding: 12px 0;
+    border-bottom: 1px solid var(--rule); align-items: start;
+  }
+  .vote-option:last-of-type { border-bottom: none; }
+  .vote-option input[type="radio"] {
+    margin-top: 4px; width: 18px; height: 18px;
+    accent-color: var(--navy); cursor: pointer;
+  }
+  .vote-option label {
+    margin-bottom: 0; font-weight: 500;
+    font-size: 14.5px; cursor: pointer;
+  }
+  .vote-option .label-main { font-weight: 600; display: block; margin-bottom: 4px; }
+  .vote-notes {
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .vote-notes textarea {
+    width: 100%; min-height: 70px;
+    border: 1px solid var(--rule); border-radius: 6px;
+    padding: 8px 10px; font-family: inherit;
+    font-size: 14px; resize: vertical; background: #fff;
+  }
+
+  .practice-view-block {
+    background: #fafbfc;
+    border: 1px dashed var(--rule);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+  .practice-view-block h4 { margin: 0 0 10px; font-size: 15px; color: var(--navy); }
+  .practice-view-block textarea {
+    width: 100%; min-height: 90px;
+    border: 1px solid var(--rule); border-radius: 6px;
+    padding: 8px 10px; font-family: inherit;
+    font-size: 14px; resize: vertical; background: #fff;
+  }
+
+  .gov-changes {
+    background: #fafbfc;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+  .gov-changes h4 { margin: 0 0 10px; font-size: 15px; color: var(--navy); }
+  .gov-changes ul { margin: 0 0 0 18px; padding: 0; }
+  .gov-changes li { margin-bottom: 6px; font-size: 14.5px; }
+
+  .step-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; margin-top: 8px; padding: 18px 0;
+  }
+  .step-nav .spacer { flex: 1; }
+
+  .actions {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 24px 28px;
+    text-align: center;
+  }
+  .actions h2 { margin: 0 0 12px; color: var(--navy); font-size: 20px; }
+  .actions p { margin: 0 0 18px; font-size: 14.5px; }
+  .btn {
+    display: inline-block;
+    background: var(--navy); color: #fff;
+    border: none; padding: 12px 26px;
+    border-radius: 6px;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+    margin: 4px 6px;
+  }
+  .btn:hover { background: var(--navy-light); }
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    border: 2px solid var(--navy);
+  }
+  .btn-outline:hover { background: var(--navy); color: #fff; }
+
+  .footer {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media print {
+    body { background: #fff; }
+    .wrap { padding: 0; max-width: 100%; }
+    .actions, .no-print, .stepper, .step-nav { display: none !important; }
+    .step { display: block !important; }
+    .step + .step { page-break-before: always; }
+    .hero, .section-header { background: #491C81 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .governance-notice { background: #f0e8f8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section, .practice-block, .intro {
+      page-break-inside: avoid;
+      box-shadow: none;
+    }
+    textarea { border: 1px solid #999; min-height: 50px; }
+  }
+
+  @media (max-width: 720px) {
+    .fields { grid-template-columns: 1fr; }
+    .step-btn { min-width: 0; font-size: 12.5px; padding: 10px 8px; }
+    .step-btn .step-num { font-size: 10px; }
+    .options-table, .options-table thead, .options-table tbody, .options-table th, .options-table td, .options-table tr { display: block; }
+    .options-table thead { display: none; }
+    .options-table tr { border: 1px solid var(--rule); border-radius: 6px; margin-bottom: 14px; padding: 4px; }
+    .options-table td { border: none; border-bottom: 1px solid var(--rule); }
+    .options-table td:last-child { border-bottom: none; }
+    .options-table .row-label, .options-table .col-a, .options-table .col-b { width: auto; }
+    .options-table .row-label { background: #eef1f5; }
+    .options-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+    .options-table .row-label::before { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">North &amp; East Isle of Wight PCN — May 2026 Board Meeting</div>
+    <h1>PCN Business Management Contract</h1>
+    <p class="sub">Discussion tool — for practices to use independently of the Business Manager</p>
+  </header>
+
+  <nav class="stepper no-print" id="stepper">
+    <button type="button" class="step-btn active" data-step="0"><span class="step-num">Start</span><span class="check"></span>Overview</button>
+    <button type="button" class="step-btn" data-step="1"><span class="step-num">Page 2</span><span class="check"></span>Role &amp; performance</button>
+    <button type="button" class="step-btn" data-step="2"><span class="step-num">Page 3</span><span class="check"></span>The two options</button>
+    <button type="button" class="step-btn" data-step="3"><span class="step-num">Wrap up</span><span class="check"></span>Position &amp; save</button>
+  </nav>
+
+  <!-- STEP 0: Overview + practice details -->
+  <div class="step active" data-step="0">
+    <section class="governance-notice">
+      <h2>Note on this tool</h2>
+      <p>This section concerns the contract under which the PCN Business Management function is currently delivered. To preserve independence, it has been separated from the other three service decisions and circulated by the Clinical Director — to be used by practices without involvement from the current Business Manager.</p>
+      <p>Like the other discussion tools, your notes stay with you. The formal vote on this contract is taken in the room at the May board meeting.</p>
+    </section>
+
+    <section class="intro">
+      <h2>How to use this tool</h2>
+      <p>This tool is here to help you and your practice team work through this decision before the May board meeting. Use it however suits you — go through it with your partners, share it in a practice meeting, or work through it on your own.</p>
+      <p>Read the background, role description, performance evidence, and the two options across the next pages. Record your team's view and where your practice is landing. None of this is sent anywhere — it's your working document.</p>
+      <div class="notice">
+        <strong>This is not a submission form.</strong> Your notes and positions stay with you. The formal vote happens in the room at the May board meeting; this tool is just to help you walk in prepared.
+      </div>
+    </section>
+
+    <section class="practice-block">
+      <h3>Your practice details</h3>
+      <div class="fields">
+        <div class="field-full">
+          <label for="practice-name">Practice name</label>
+          <input type="text" id="practice-name" placeholder="e.g. Tower House Surgery">
+        </div>
+        <div>
+          <label for="completed-by">Completed by</label>
+          <input type="text" id="completed-by" placeholder="Name">
+        </div>
+        <div>
+          <label for="role">Role</label>
+          <input type="text" id="role" placeholder="e.g. Practice Manager / Partner">
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date">
+        </div>
+      </div>
+    </section>
+
+    <div class="step-nav no-print">
+      <span class="spacer"></span>
+      <button type="button" class="btn" onclick="goNext()">Next: Role &amp; performance →</button>
+    </div>
+  </div>
+
+  <!-- STEP 1: Background + role + performance evidence -->
+  <div class="step" data-step="1">
+    <section class="section">
+      <div class="section-header"><h2>Background</h2></div>
+      <div class="section-body">
+        <p>The PCN's Business Management function is currently delivered by THC Primary Care. The network has commissioned THC since 26 November and is in a position to make this decision on the basis of observed performance.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><h2>What the role delivers</h2></div>
+      <div class="section-body">
+        <p>Four pillars:</p>
+        <ul>
+          <li><strong>PCN Contractual Delivery</strong> — Network Contract DES, IIF, CAIP, GP Resilience scheme</li>
+          <li><strong>Governance &amp; Compliance</strong> — board management, risk register, data protection, workforce reporting</li>
+          <li><strong>Practice Engagement &amp; Communications</strong> — six-practice liaison, PCN bulletin, external representation</li>
+          <li><strong>Projects &amp; Service Improvement</strong> — PCN portfolio, working with clinical leads and Strategic Support Lead</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><h2>Performance measure</h2></div>
+      <div class="section-body">
+        <p>The role is accountable for ensuring the network is fully informed of contractual requirements, deadlines, and the financial implications of non-delivery. The Business Manager cannot make practices deliver — that decision sits with each practice. The role's job is to ensure no practice is surprised by clawback, and that the Board has visibility of contractual position.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><h2>Evidence of performance — last six months</h2></div>
+      <div class="section-body">
+        <ul>
+          <li>PCN DES compliance: submitted early.</li>
+          <li>Enhanced Access: compliant as a network; Apex remapping work identified and underway.</li>
+          <li>GP Resilience Scheme: Same Day Access funded and achieved (£220k); Proactive Care redesigned for hub-based delivery.</li>
+          <li>In-person presence: monthly visits to the Isle of Wight, instigated by the Contractor above the contractual quarterly minimum.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="step-nav no-print">
+      <button type="button" class="btn btn-outline" onclick="goPrev()">← Previous</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" onclick="goNext()">Next: The two options →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: The two options -->
+  <div class="step" data-step="2">
+    <section class="section">
+      <div class="section-header"><h2>The two options</h2></div>
+      <div class="section-body">
+        <table class="options-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Option A — Continue</th>
+              <th>Option B — End contract</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-label" data-label="Category">Decision</td>
+              <td class="col-a" data-label="Option A — Continue">Commit to a longer-term arrangement.</td>
+              <td class="col-b" data-label="Option B — End contract">Issue notice now.</td>
+            </tr>
+            <tr>
+              <td class="row-label" data-label="Category">Term</td>
+              <td class="col-a" data-label="Option A — Continue">13 months: 1 June 2026 to 30 June 2027. End date chosen to avoid a March/April handover (year-end, DES sign-off, ARRS reconciliation, IIF cut-off and CAIP all stack). Q1 2027/28 is the cleanest transition window.</td>
+              <td class="col-b" data-label="Option B — End contract">Contract ends 9 July 2026. PCN takes responsibility for recruiting, hiring and inducting a replacement before that date.</td>
+            </tr>
+            <tr>
+              <td class="row-label" data-label="Category">Cost</td>
+              <td class="col-a" data-label="Option A — Continue">
+                <div class="funding-callout">
+                  <span class="fc-label">Proposed funding source</span>
+                  <span class="fc-value">2021/22 PCN Leadership Development Funding (legacy unallocated balance: £28,620)</span>
+                </div>
+                <ul>
+                  <li>Tara Humphrey: £360/day + VAT (typically 3–4 days/week, in line with the Digital Transformation Lead funding stream). Valentina: £180/day + VAT (c.1 day/week).</li>
+                  <li>The Leadership Development Funding (£28,620) — awarded at PCN inception to support leadership development and management setup, and as yet unallocated — is proposed to part-fund the THC contract for the next 12 months</li>
+                  <li>After applying this allocation, the realisable cost to the PCN Income Statement is approximately <strong>£37,000</strong> for 2026/27</li>
+                  <li>Even after this cost, the PCN is projected to report a <strong>surplus of approximately £100,000</strong> for 2026/27</li>
+                  <li>Annual rate review at 1 April 2027 with three months' notice</li>
+                </ul>
+              </td>
+              <td class="col-b" data-label="Option B — End contract">Depends on replacement model: salaried PCN Business Manager (Band 8a c.£55–65k all-in), alternative contractor (market rate £300–450/day), or interim cover during recruitment.</td>
+            </tr>
+            <tr>
+              <td class="row-label" data-label="Category">What happens next 13 months</td>
+              <td class="col-a" data-label="Option A — Continue">Continuity through Proactive Care mobilisation, CVD partnership, ADHD/LD/MSK service implementation, 2026/27 DES cycle, year-end accounts and ARRS reconciliation.</td>
+              <td class="col-b" data-label="Option B — End contract">Successfully recruit. CD absorbs network-level communications and contractual coordination during recruitment and induction.</td>
+            </tr>
+            <tr>
+              <td class="row-label" data-label="Category">Risk</td>
+              <td class="col-a" data-label="Option A — Continue">Continued reliance on a single contractor. Indirect patient impact only — the role enables clinical delivery, it does not deliver clinical services itself.</td>
+              <td class="col-b" data-label="Option B — End contract">Recruitment lead-time for a PCN BM is typically 3–6 months. Risk of operational gaps.</td>
+            </tr>
+            <tr>
+              <td class="row-label" data-label="Category">What the PCN gains</td>
+              <td class="col-a" data-label="Option A — Continue">Stability through a high-delivery year. Defined performance measure. Built-in handover window. Good platform for INT working and the 2027/28 transition. Annual rate review with notice.</td>
+              <td class="col-b" data-label="Option B — End contract">Opportunity to reshape the role (employed vs. contracted, days, scope). Local appointment possible. Tighter day-to-day management by the Clinical Director.</td>
+            </tr>
+            <tr>
+              <td class="row-label" data-label="Category">What the PCN loses</td>
+              <td class="col-a" data-label="Option A — Continue">Optionality to restructure the role in the short term. Locked into the current arrangement until June 2027 (subject to mutual three-month notice).</td>
+              <td class="col-b" data-label="Option B — End contract">Continuity through a year with heavy contractual delivery and ICB pressure. Time and capacity to manage transition.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="gov-changes">
+          <h4>Governance changes proposed under Option A</h4>
+          <ul>
+            <li><strong>Six-month review point</strong> — formal partner-side review of contract performance against the defined performance measure.</li>
+            <li><strong>Quarterly written check-in</strong> from the Clinical Director to partners on Contractor performance, separate from the bi-monthly Contractor–CD review.</li>
+            <li><strong>Contractor recusal</strong> from any future board discussion or vote concerning the contract itself.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="step-nav no-print">
+      <button type="button" class="btn btn-outline" onclick="goPrev()">← Previous</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" onclick="goNext()">Next: Position &amp; save →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Practice view + position + save -->
+  <div class="step" data-step="3">
+    <section class="section">
+      <div class="section-header"><h2>Your practice's view &amp; position</h2></div>
+      <div class="section-body">
+        <div class="practice-view-block">
+          <h4>Your practice's view</h4>
+          <label for="practice-view" style="display: none;">Practice view on the two options</label>
+          <textarea id="practice-view" placeholder="Your team's perspective on the two options — strengths, concerns, conditions, anything to bring to the meeting"></textarea>
+        </div>
+
+        <div class="vote">
+          <h4>Where our practice is landing on the PCN Business Management contract</h4>
+          <div class="vote-option">
+            <input type="radio" name="vote-bm" id="bm-a" value="option-a">
+            <label for="bm-a"><span class="label-main">Option A — Continue. Commit through to 30 June 2027 on current terms, with the governance changes proposed above.</span></label>
+          </div>
+          <div class="vote-option">
+            <input type="radio" name="vote-bm" id="bm-b" value="option-b">
+            <label for="bm-b"><span class="label-main">Option B — End the contract. Issue three months' written notice now; contract ends 9 July 2026. PCN takes responsibility for recruitment.</span></label>
+          </div>
+          <div class="vote-option">
+            <input type="radio" name="vote-bm" id="bm-abstain" value="abstain">
+            <label for="bm-abstain"><span class="label-main">ABSTAIN — need more information before deciding</span></label>
+          </div>
+          <div class="vote-notes">
+            <label for="bm-notes">Notes / conditions</label>
+            <textarea id="bm-notes" placeholder="Conditions, caveats, or questions your team wants to bring to the meeting"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <h2>Keep a copy for your team</h2>
+      <p>This document is for your practice — your notes aren't sent anywhere. If you want to keep a record, save it as a PDF or download it as a text file. Bring whichever is most useful to the May board meeting.</p>
+      <button type="button" class="btn" onclick="window.print()">Save / Print as PDF</button>
+      <button type="button" class="btn btn-outline" onclick="downloadSummary()">Download as text file</button>
+    </section>
+
+    <div class="step-nav no-print">
+      <button type="button" class="btn btn-outline" onclick="goPrev()">← Previous</button>
+      <span class="spacer"></span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>North &amp; East Isle of Wight PCN — May 2026 Board Meeting<br>
+    This discussion tool is for your practice's own use ahead of the meeting.</p>
+  </div>
+
+</div>
+
+<script>
+const TOTAL_STEPS = 4;
+let currentStep = 0;
+
+function goToStep(n) {
+  if (n < 0 || n >= TOTAL_STEPS) return;
+  currentStep = n;
+  document.querySelectorAll('.step').forEach(el => {
+    el.classList.toggle('active', Number(el.dataset.step) === n);
+  });
+  document.querySelectorAll('.step-btn').forEach(el => {
+    el.classList.toggle('active', Number(el.dataset.step) === n);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function goNext() { goToStep(currentStep + 1); }
+function goPrev() { goToStep(currentStep - 1); }
+
+document.querySelectorAll('.step-btn').forEach(btn => {
+  btn.addEventListener('click', () => goToStep(Number(btn.dataset.step)));
+});
+
+function refreshDoneState() {
+  document.querySelectorAll('.step').forEach(stepEl => {
+    const stepNum = Number(stepEl.dataset.step);
+    let hasInput = false;
+    stepEl.querySelectorAll('input[type="text"], input[type="date"], textarea').forEach(el => {
+      if (el.value.trim() !== '') hasInput = true;
+    });
+    stepEl.querySelectorAll('input[type="radio"]').forEach(el => {
+      if (el.checked) hasInput = true;
+    });
+    const btn = document.querySelector(`.step-btn[data-step="${stepNum}"]`);
+    if (btn) btn.classList.toggle('done', hasInput);
+  });
+}
+document.addEventListener('input', refreshDoneState);
+document.addEventListener('change', refreshDoneState);
+
+function downloadSummary() {
+  const get = id => (document.getElementById(id)?.value || '').trim();
+  const getRadio = name => {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : '(not indicated)';
+  };
+
+  let txt = 'PCN BUSINESS MANAGEMENT CONTRACT — PRACTICE WORKING NOTES\n';
+  txt += 'North & East Isle of Wight PCN — May 2026\n';
+  txt += '='.repeat(60) + '\n\n';
+  txt += 'Practice: ' + (get('practice-name') || '(not provided)') + '\n';
+  txt += 'Completed by: ' + (get('completed-by') || '(not provided)') + '\n';
+  txt += 'Role: ' + (get('role') || '(not provided)') + '\n';
+  txt += 'Date: ' + (get('date') || '(not provided)') + '\n\n';
+  txt += '-'.repeat(60) + '\n\n';
+  txt += 'Practice view on the two options:\n';
+  txt += (get('practice-view') || '(no comment)') + '\n\n';
+  txt += 'Where our practice is landing: ' + getRadio('vote-bm').toUpperCase() + '\n\n';
+  txt += 'Notes / conditions: ' + (get('bm-notes') || '(none)') + '\n';
+
+  const blob = new Blob([txt], {type: 'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const practice = (get('practice-name') || 'Practice').replace(/[^a-z0-9]/gi, '_');
+  a.href = url;
+  a.download = `PCN_BM_Notes_${practice}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
